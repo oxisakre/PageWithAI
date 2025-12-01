@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/40.1.0/classic/ckeditor.js"></script>
+    <style>
+        .sortable-ghost {
+            opacity: 0.4;
+        }
+        .category-item.dragging {
+            background: #f3f4f6;
+        }
+        .ck-content a {
+            color: #2563eb !important;
+            text-decoration: underline !important;
+        }
+        .ck-content a:hover {
+            color: #1d4ed8 !important;
+        }
+        /* Mejorar visibilidad de hipervínculos */
+        a {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+        a:hover {
+            color: #1d4ed8;
+        }
+        /* Estilo para hacer más visibles los enlaces en la previsualización */
+        .answer-field a, 
+        .ck-content a {
+            color: #2563eb !important;
+            text-decoration: underline !important;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .answer-field a:hover, 
+        .ck-content a:hover {
+            color: #1e40af !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen">
+        <nav class="bg-blue-600 text-white p-4">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-xl font-bold">Admin Panel</h1>
+                <button onclick="logout()" class="px-4 py-2 bg-blue-700 rounded hover:bg-blue-800">Logout</button>
+            </div>
+        </nav>
+
+        <main class="container mx-auto p-6">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold mb-4">Main Texts</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Header Title</label>
+                            <input type="text" id="headerTitle" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Shop Button Text</label>
+                            <input type="text" id="shopButtonText" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold mb-4">Welcome Section</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Title</label>
+                            <input type="text" id="welcomeTitle" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Description</label>
+                            <textarea id="welcomeDescription" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold mb-4">How To Section</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Title</label>
+                            <input type="text" id="howToTitle" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Description</label>
+                            <textarea id="howToDescription" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold mb-4">Contact Section</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Title</label>
+                            <input type="text" id="contactTitle" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Description</label>
+                            <textarea id="contactDescription" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="contactEmail" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Partner Info</label>
+                            <textarea id="contactPartnerInfo" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold mb-4">Categories</h2>
+                    <div id="categories" class="space-y-6">
+                        <!-- Categories will be loaded dynamically here -->
+                    </div>
+                    <button onclick="addCategory()" class="mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                        Add Category
+                    </button>
+                </div>
+
+                <div class="mt-8">
+                    <button onclick="saveChanges()" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Template for categories -->
+    <template id="category-template">
+        <div class="category-item p-4 border rounded-lg">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center flex-grow">
+                    <i class="fas fa-grip-vertical text-gray-400 mr-2 cursor-move category-handle"></i>
+                    <button class="toggle-category mr-2 text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <input type="text" class="category-title w-full rounded-md border-gray-300 shadow-sm">
+                </div>
+                <button class="delete-category px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 ml-4">
+                    Delete
+                </button>
+            </div>
+            <div class="category-content hidden">
+                <div class="space-y-4">
+                    <div class="items-container">
+                        <!-- Items will be loaded here -->
+                    </div>
+                    <div class="questions-container space-y-4">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="add-item px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700">
+                            Add Item
+                        </button>
+                        <button class="add-question px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600">
+                            <i class="fas fa-plus"></i> Add Question
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template for items -->
+    <template id="item-template">
+        <div class="item border rounded-lg p-4 mb-4">
+            <div class="flex items-center mb-2 cursor-move">
+                <i class="fas fa-grip-vertical text-gray-400 mr-2"></i>
+                <input type="text" class="item-title w-full mr-2 rounded-md border-gray-300 shadow-sm">
+                <button class="delete-item text-red-500 hover:text-red-700">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="questions-container space-y-4 mt-4">
+                <!-- Questions for this item will be loaded here -->
+            </div>
+            <div class="mt-2">
+                <button class="add-question px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600">
+                    <i class="fas fa-plus"></i> Add Question
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template for questions -->
+    <template id="question-template">
+        <div class="question-item border rounded p-4 bg-gray-50">
+            <div class="flex items-center justify-between mb-2">
+                <input type="text" class="question-title px-3 py-2 border rounded flex-grow" placeholder="Enter question">
+                <button class="delete-question text-red-500 hover:text-red-700 ml-2">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="answer-field"></div>
+        </div>
+    </template>
+
+    <script>
+        let contentData = null;
+        let expandedCategories = new Set();
+        let categoriesSortable = null;
+
+        // Load data
+        async function loadContent() {
+            try {
+                const response = await fetch('../data/content.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                contentData = await response.json();
+                
+                // Load main texts
+                document.getElementById('headerTitle').value = contentData.header.title || '';
+                document.getElementById('shopButtonText').value = contentData.header.shopButtonText || '';
+                document.getElementById('welcomeTitle').value = contentData.welcome.title || '';
+                document.getElementById('welcomeDescription').value = contentData.welcome.description || '';
+                document.getElementById('howToTitle').value = contentData.howTo.title || '';
+                document.getElementById('howToDescription').value = contentData.howTo.description || '';
+                document.getElementById('contactTitle').value = contentData.contact.title || '';
+                document.getElementById('contactDescription').value = contentData.contact.description || '';
+                document.getElementById('contactEmail').value = contentData.contact.email || '';
+                document.getElementById('contactPartnerInfo').value = contentData.contact.partnerInfo || '';
+                
+                // Render categories
+                renderCategories();
+            } catch (error) {
+                console.error('Error loading content:', error);
+                alert('Error loading content: ' + error.message);
+            }
+        }
+
+        // Populate fields with data
+        function populateFields() {
+            document.getElementById('headerTitle').value = contentData.header.title;
+            document.getElementById('shopButtonText').value = contentData.header.shopButtonText;
+            document.getElementById('welcomeTitle').value = contentData.welcome.title;
+            document.getElementById('welcomeDescription').value = contentData.welcome.description;
+            
+            // Populate howTo section
+            document.getElementById('howToTitle').value = contentData.howTo.title;
+            document.getElementById('howToDescription').value = contentData.howTo.description;
+            
+            // Populate contact section
+            document.getElementById('contactTitle').value = contentData.contact.title;
+            document.getElementById('contactDescription').value = contentData.contact.description;
+            document.getElementById('contactEmail').value = contentData.contact.email;
+            document.getElementById('contactPartnerInfo').value = contentData.contact.partnerInfo;
+            
+            renderCategories();
+        }
+
+        // Toggle category expansion
+        function toggleCategory(categoryDiv) {
+            const content = categoryDiv.querySelector('.category-content');
+            const icon = categoryDiv.querySelector('.toggle-category i');
+            const isExpanded = content.classList.contains('hidden');
+            
+            if (isExpanded) {
+                content.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-down');
+                expandedCategories.add(categoryDiv.dataset.categoryId);
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-right');
+                expandedCategories.delete(categoryDiv.dataset.categoryId);
+            }
+        }
+
+        // Render categories
+        function renderCategories() {
+            const categoriesContainer = document.getElementById('categories');
+            categoriesContainer.innerHTML = '';
+
+            contentData.categories.forEach((category, index) => {
+                const categoryElement = document.getElementById('category-template').content.cloneNode(true);
+                const categoryDiv = categoryElement.querySelector('.category-item');
+                
+                categoryDiv.dataset.categoryId = category.id;
+                categoryDiv.querySelector('.category-title').value = category.title;
+
+                // Setup delete button
+                const deleteBtn = categoryDiv.querySelector('.delete-category');
+                deleteBtn.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to delete this category?')) {
+                        const categoryId = categoryDiv.dataset.categoryId;
+                        
+                        // Remove from categories array
+                        const index = contentData.categories.findIndex(cat => cat.id === categoryId);
+                        if (index !== -1) {
+                            contentData.categories.splice(index, 1);
+                        }
+                        
+                        // Remove from categoryContents
+                        delete contentData.categoryContents[categoryId];
+                        
+                        // Remove all related item contents
+                        Object.keys(contentData.categoryContents).forEach(key => {
+                            if (key.startsWith(categoryId + '_')) {
+                                delete contentData.categoryContents[key];
+                            }
+                        });
+                        
+                        // Remove from DOM
+                        categoryDiv.remove();
+                        
+                        // Save changes immediately
+                        saveChanges();
+                    }
+                });
+
+                // Setup toggle functionality
+                const toggleButton = categoryDiv.querySelector('.toggle-category');
+                toggleButton.addEventListener('click', () => toggleCategory(categoryDiv));
+
+                // Render items
+                const itemsContainer = categoryDiv.querySelector('.items-container');
+                if (category.items && category.items.length > 0) {
+                    category.items.forEach(item => {
+                        const itemElement = document.getElementById('item-template').content.cloneNode(true);
+                        itemElement.querySelector('.item-title').value = item;
+                        
+                        // Load questions for this item
+                        const itemId = `${category.id}_${itemsContainer.children.length}`;
+                        const itemContent = contentData.categoryContents[itemId];
+                        if (itemContent && itemContent.questions) {
+                            const questionsContainer = itemElement.querySelector('.questions-container');
+                            itemContent.questions.forEach(questionData => {
+                                const questionElement = createQuestionElement(questionData);
+                                questionsContainer.appendChild(questionElement);
+                            });
+                        }
+                        
+                        setupItemEventListeners(itemElement.querySelector('.item'));
+                        itemsContainer.appendChild(itemElement);
+                    });
+
+                    // Initialize Sortable for items
+                    new Sortable(itemsContainer, {
+                        animation: 150,
+                        handle: '.fa-grip-vertical',
+                        ghostClass: 'sortable-ghost'
+                    });
+                }
+
+                // Load category questions
+                const categoryContent = contentData.categoryContents[category.id];
+                if (categoryContent && categoryContent.questions) {
+                    const questionsContainer = categoryDiv.querySelector('.questions-container');
+                    categoryContent.questions.forEach(questionData => {
+                        const questionElement = createQuestionElement(questionData);
+                        questionsContainer.appendChild(questionElement);
+                    });
+                    
+                    // Auto-expand categories with questions
+                    toggleCategory(categoryDiv);
+                }
+
+                // Setup category content
+                setupCategoryContent(categoryDiv, category);
+                categoriesContainer.appendChild(categoryDiv);
+            });
+
+            // Initialize Sortable for categories
+            if (categoriesSortable) {
+                categoriesSortable.destroy();
+            }
+            categoriesSortable = new Sortable(categoriesContainer, {
+                animation: 150,
+                handle: '.category-handle',
+                ghostClass: 'sortable-ghost'
+            });
+        }
+
+        // Helper function to create question elements
+        function createQuestionElement(questionData) {
+            const questionElement = document.getElementById('question-template').content.cloneNode(true);
+            const questionDiv = questionElement.querySelector('.question-item');
+            questionDiv.querySelector('.question-title').value = questionData.question;
+            
+            const answerField = questionDiv.querySelector('.answer-field');
+            
+            // Setup CKEditor
+            ClassicEditor
+                .create(answerField, {
+                    toolbar: ['undo', 'redo', '|', 
+                        'bold', 'italic', '|',
+                        'link', 'bulletedList', 'numberedList', '|',
+                        'outdent', 'indent'
+                    ],
+                    language: 'de',
+                    link: {
+                        decorators: {
+                            openInNewTab: {
+                                mode: 'manual',
+                                label: 'Open in a new tab',
+                                defaultValue: true,
+                                attributes: {
+                                    target: '_blank',
+                                    rel: 'noopener noreferrer'
+                                }
+                            }
+                        }
+                    }
+                })
+                .then(editor => {
+                    editor.setData(questionData.answer || '');
+                    answerField.ckeditorInstance = editor;
+                })
+                .catch(error => console.error(error));
+
+            // Add delete functionality
+            const deleteBtn = questionDiv.querySelector('.delete-question');
+            deleteBtn.addEventListener('click', () => {
+                if (answerField.ckeditorInstance) {
+                    answerField.ckeditorInstance.destroy();
+                }
+                questionDiv.remove();
+            });
+
+            return questionDiv;
+        }
+
+        function setupCategoryContent(categoryDiv, category) {
+            const questionsContainer = categoryDiv.querySelector('.questions-container');
+            
+            // Add questions button functionality
+            const addQuestionBtn = categoryDiv.querySelector('.add-question');
+            if (addQuestionBtn) {
+                addQuestionBtn.addEventListener('click', () => {
+                    const questionElement = document.getElementById('question-template').content.cloneNode(true);
+                    const questionDiv = questionElement.querySelector('.question-item');
+                    
+                    // Setup CKEditor for the new question
+                    const answerField = questionDiv.querySelector('.answer-field');
+                    ClassicEditor
+                        .create(answerField, {
+                            toolbar: ['undo', 'redo', '|', 
+                                'bold', 'italic', '|',
+                                'link', 'bulletedList', 'numberedList', '|',
+                                'outdent', 'indent'
+                            ],
+                            language: 'de',
+                            link: {
+                                decorators: {
+                                    openInNewTab: {
+                                        mode: 'manual',
+                                        label: 'Open in a new tab',
+                                        defaultValue: true,
+                                        attributes: {
+                                            target: '_blank',
+                                            rel: 'noopener noreferrer'
+                                        }
+                                    }
+                                }
+                            }
+                        })
+                        .then(editor => {
+                            answerField.ckeditorInstance = editor;
+                        })
+                        .catch(error => console.error(error));
+
+                    // Add delete functionality
+                    const deleteBtn = questionDiv.querySelector('.delete-question');
+                    deleteBtn.addEventListener('click', () => {
+                        if (answerField.ckeditorInstance) {
+                            answerField.ckeditorInstance.destroy();
+                        }
+                        questionDiv.remove();
+                    });
+
+                    questionsContainer.appendChild(questionDiv);
+                });
+            }
+
+            // Add item button functionality
+            const addItemBtn = categoryDiv.querySelector('.add-item');
+            if (addItemBtn) {
+                addItemBtn.addEventListener('click', () => {
+                    const itemElement = document.getElementById('item-template').content.cloneNode(true);
+                    const itemContainer = categoryDiv.querySelector('.items-container');
+                    
+                    setupItemEventListeners(itemElement.querySelector('.item'));
+                    itemContainer.appendChild(itemElement);
+                });
+            }
+        }
+
+        function setupItemEventListeners(itemDiv) {
+            const deleteBtn = itemDiv.querySelector('.delete-item');
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', () => itemDiv.remove());
+            }
+
+            const addQuestionBtn = itemDiv.querySelector('.add-question');
+            if (addQuestionBtn) {
+                addQuestionBtn.addEventListener('click', () => {
+                    const questionElement = document.getElementById('question-template').content.cloneNode(true);
+                    const questionDiv = questionElement.querySelector('.question-item');
+                    const questionsContainer = itemDiv.querySelector('.questions-container');
+                    
+                    // Setup CKEditor for the new question
+                    const answerField = questionDiv.querySelector('.answer-field');
+                    ClassicEditor
+                        .create(answerField, {
+                            toolbar: ['undo', 'redo', '|', 
+                                'bold', 'italic', '|',
+                                'link', 'bulletedList', 'numberedList', '|',
+                                'outdent', 'indent'
+                            ],
+                            language: 'de',
+                            link: {
+                                decorators: {
+                                    openInNewTab: {
+                                        mode: 'manual',
+                                        label: 'Open in a new tab',
+                                        defaultValue: true,
+                                        attributes: {
+                                            target: '_blank',
+                                            rel: 'noopener noreferrer'
+                                        }
+                                    }
+                                }
+                            }
+                        })
+                        .then(editor => {
+                            answerField.ckeditorInstance = editor;
+                        })
+                        .catch(error => console.error(error));
+
+                    // Add delete functionality
+                    const deleteBtn = questionDiv.querySelector('.delete-question');
+                    deleteBtn.addEventListener('click', () => {
+                        if (answerField.ckeditorInstance) {
+                            answerField.ckeditorInstance.destroy();
+                        }
+                        questionDiv.remove();
+                    });
+
+                    questionsContainer.appendChild(questionDiv);
+                });
+            }
+        }
+
+        function addCategory() {
+            const categoriesContainer = document.getElementById('categories');
+            const categoryElement = document.getElementById('category-template').content.cloneNode(true);
+            const categoryDiv = categoryElement.querySelector('.category-item');
+            
+            categoryDiv.dataset.categoryId = 'new_' + Date.now();
+            setupCategoryEventListeners(categoryDiv);
+            
+            // Initialize Sortable for items in new category
+            const itemsContainer = categoryDiv.querySelector('.items-container');
+            new Sortable(itemsContainer, {
+                animation: 150,
+                handle: '.fa-grip-vertical'
+            });
+
+            categoriesContainer.appendChild(categoryDiv);
+            
+            // Auto-expand new category
+            toggleCategory(categoryDiv);
+        }
+
+        // Delete category functionality
+        function setupCategoryEventListeners(categoryDiv) {
+            const deleteBtn = categoryDiv.querySelector('.delete-category');
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to delete this category?')) {
+                        const categoryId = categoryDiv.dataset.categoryId;
+                        
+                        // Remove from categories array
+                        const index = contentData.categories.findIndex(cat => cat.id === categoryId);
+                        if (index !== -1) {
+                            contentData.categories.splice(index, 1);
+                        }
+                        
+                        // Remove from categoryContents
+                        delete contentData.categoryContents[categoryId];
+                        
+                        // Remove all related item contents
+                        Object.keys(contentData.categoryContents).forEach(key => {
+                            if (key.startsWith(categoryId + '_')) {
+                                delete contentData.categoryContents[key];
+                            }
+                        });
+                        
+                        // Remove from DOM
+                        categoryDiv.remove();
+                        
+                        // Save changes immediately
+                        saveChanges();
+                    }
+                });
+            }
+        }
+
+        // Save changes
+        async function saveChanges() {
+            try {
+                // Create a new content object
+                const newContentData = {
+                    header: {
+                        title: document.getElementById('headerTitle').value || '',
+                        shopButtonText: document.getElementById('shopButtonText').value || ''
+                    },
+                    welcome: {
+                        title: document.getElementById('welcomeTitle').value || '',
+                        description: document.getElementById('welcomeDescription').value || ''
+                    },
+                    howTo: {
+                        title: document.getElementById('howToTitle').value || '',
+                        description: document.getElementById('howToDescription').value || ''
+                    },
+                    contact: {
+                        title: document.getElementById('contactTitle').value || '',
+                        description: document.getElementById('contactDescription').value || '',
+                        email: document.getElementById('contactEmail').value || '',
+                        partnerInfo: document.getElementById('contactPartnerInfo').value || ''
+                    },
+                    categories: [],
+                    categoryContents: {}
+                };
+
+                // Update categories
+                const categoriesContainer = document.getElementById('categories');
+                const promises = [];
+
+                Array.from(categoriesContainer.children).forEach(categoryDiv => {
+                    const categoryId = categoryDiv.dataset.categoryId;
+                    const categoryTitle = categoryDiv.querySelector('.category-title').value;
+                    
+                    // Get items
+                    const items = Array.from(categoryDiv.querySelectorAll('.item-title'))
+                        .map(input => input.value)
+                        .filter(value => value.trim() !== '');
+                    
+                    // Get questions directly in the category
+                    const categoryQuestions = Array.from(categoryDiv.querySelector('.questions-container').querySelectorAll('.question-item'))
+                        .map(questionDiv => {
+                            const title = questionDiv.querySelector('.question-title').value;
+                            const editor = questionDiv.querySelector('.answer-field').ckeditorInstance;
+                            return {
+                                question: title,
+                                answer: editor ? editor.getData() : ''
+                            };
+                        })
+                        .filter(q => q.question.trim() !== '' && q.answer.trim() !== '');
+
+                    // Add category to the array
+                    const category = {
+                        id: categoryId,
+                        title: categoryTitle,
+                        items: items
+                    };
+                    newContentData.categories.push(category);
+
+                    // If the category has direct questions, add them to categoryContents
+                    if (categoryQuestions.length > 0) {
+                        newContentData.categoryContents[categoryId] = {
+                            title: categoryTitle,
+                            questions: categoryQuestions
+                        };
+                    }
+
+                    // Process questions for each item
+                    items.forEach((itemTitle, index) => {
+                        const itemId = `${categoryId}_${index}`;
+                        const itemContainer = categoryDiv.querySelectorAll('.item')[index];
+                        if (!itemContainer) return;
+
+                        const itemQuestions = Array.from(itemContainer.querySelectorAll('.question-item'))
+                            .map(questionDiv => {
+                                const title = questionDiv.querySelector('.question-title').value;
+                                const editor = questionDiv.querySelector('.answer-field').ckeditorInstance;
+                                return {
+                                    question: title,
+                                    answer: editor ? editor.getData() : ''
+                                };
+                            })
+                            .filter(q => q.question.trim() !== '' && q.answer.trim() !== '');
+
+                        if (itemQuestions.length > 0) {
+                            newContentData.categoryContents[itemId] = {
+                                title: itemTitle,
+                                questions: itemQuestions
+                            };
+                        }
+                    });
+                });
+
+                console.log('Saving content:', newContentData);
+
+                const response = await fetch('../save.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newContentData)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                if (result.success) {
+                    // Update the current content data with the new data
+                    contentData = newContentData;
+                    alert('Changes saved successfully');
+                } else {
+                    throw new Error(result.error || 'Unknown error');
+                }
+            } catch (error) {
+                console.error('Error saving changes:', error);
+                alert('Error saving changes: ' + error.message);
+            }
+        }
+
+        function logout() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadContent);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar editores existentes
+            document.querySelectorAll('.answer-field').forEach(element => {
+                initEditor(element);
+            });
+
+            // Función para crear un nuevo campo de pregunta y respuesta
+            function createQuestionAnswerPair() {
+                const container = document.createElement('div');
+                container.className = 'question-answer-pair mb-4';
+                container.innerHTML = `
+                    <input type="text" class="question-field w-full p-2 mb-2 border rounded" placeholder="Enter question">
+                    <div class="answer-field"></div>
+                    <button class="delete-qa text-red-500 mt-2">Delete</button>
+                `;
+
+                // Inicializar CKEditor en el nuevo campo
+                initEditor(container.querySelector('.answer-field'));
+
+                return container;
+            }
+        });
+
+        // Inicializar CKEditor en todos los campos de respuesta
+        function initEditor(element) {
+            return ClassicEditor
+                .create(element, {
+                    toolbar: ['undo', 'redo', '|', 
+                        'bold', 'italic', '|',
+                        'link', 'bulletedList', 'numberedList', '|',
+                        'outdent', 'indent'
+                    ],
+                    language: 'de',
+                    link: {
+                        decorators: {
+                            openInNewTab: {
+                                mode: 'manual',
+                                label: 'Open in a new tab',
+                                defaultValue: true,
+                                attributes: {
+                                    target: '_blank',
+                                    rel: 'noopener noreferrer'
+                                }
+                            }
+                        }
+                    }
+                })
+                .then(editor => {
+                    element.ckeditorInstance = editor;
+                    return editor;
+                })
+                .catch(error => {
+                    console.error('Editor error:', error);
+                });
+        }
+    </script>
+</body>
+</html> 

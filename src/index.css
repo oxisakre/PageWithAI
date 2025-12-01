@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .transition-expand {
+    transition: max-height 0.3s ease-in-out;
+  }
+}
+
+/* Estilos para hipervínculos */
+a {
+  color: #2563eb;
+  text-decoration: underline;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #1e40af;
+}
+
+/* Estilos para hipervínculos en el contenido de preguntas */
+.question-content a {
+  color: #2563eb;
+  text-decoration: underline;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.question-content a:hover {
+  color: #1e40af;
+}
+
+/* Ensure links from CKEditor content are properly styled */
+[class*="ck-content"] a, 
+.answer-content a {
+  color: #2563eb !important;
+  text-decoration: underline !important;
+  font-weight: 500;
+}
+
+[class*="ck-content"] a:hover,
+.answer-content a:hover {
+  color: #1e40af !important;
+}
+
+/* Estilos para los enlaces de preguntas */
+.answer-content a {
+  color: #2563eb;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.answer-content a:hover {
+  color: #1d4ed8;
+}
+
+/* Efecto de resaltado para preguntas enlazadas */
+@keyframes highlight {
+  0% {
+    background-color: #fef3c7;
+  }
+  70% {
+    background-color: #fef3c7;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.question-container.highlight {
+  animation: highlight 2s ease-out;
+}
+
+/* Estilos para el contenedor de preguntas */
+.question-container {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  background-color: white;
+  transition: background-color 0.3s ease;
+}
+
+.question-container:target {
+  background-color: #fef3c7;
+}
+
+/* Estilos para la animación de los items */
+.category-items {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  margin-top: 0;
+  visibility: hidden;
+}
+
+.category-items.expanded {
+  max-height: 1000px;
+  opacity: 1;
+  margin-top: 0.5rem;
+  visibility: visible;
+}
+
+.category-item {
+  transform: translateX(-10px);
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.expanded .category-item {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Generamos delays dinámicos para hasta 20 items */
+.expanded .category-item {
+  animation: slideIn 0.3s ease-in-out forwards;
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Aplicamos un delay incremental para cada item */
+.expanded .category-item:nth-child(1) { animation-delay: 0.05s; }
+.expanded .category-item:nth-child(2) { animation-delay: 0.10s; }
+.expanded .category-item:nth-child(3) { animation-delay: 0.15s; }
+.expanded .category-item:nth-child(4) { animation-delay: 0.20s; }
+.expanded .category-item:nth-child(5) { animation-delay: 0.25s; }
+.expanded .category-item:nth-child(6) { animation-delay: 0.30s; }
+.expanded .category-item:nth-child(7) { animation-delay: 0.35s; }
+.expanded .category-item:nth-child(8) { animation-delay: 0.40s; }
+.expanded .category-item:nth-child(9) { animation-delay: 0.45s; }
+.expanded .category-item:nth-child(10) { animation-delay: 0.50s; }
+.expanded .category-item:nth-child(11) { animation-delay: 0.55s; }
+.expanded .category-item:nth-child(12) { animation-delay: 0.60s; }
+.expanded .category-item:nth-child(13) { animation-delay: 0.65s; }
+.expanded .category-item:nth-child(14) { animation-delay: 0.70s; }
+.expanded .category-item:nth-child(15) { animation-delay: 0.75s; }
+.expanded .category-item:nth-child(16) { animation-delay: 0.80s; }
+.expanded .category-item:nth-child(17) { animation-delay: 0.85s; }
+.expanded .category-item:nth-child(18) { animation-delay: 0.90s; }
+.expanded .category-item:nth-child(19) { animation-delay: 0.95s; }
+.expanded .category-item:nth-child(20) { animation-delay: 1.00s; }
+
+/* Estilos para las categorías sin items */
+.category-button {
+  position: relative;
+  z-index: 1;
+}
+
+.answer-content {
+  line-height: 1.8;
+  color: #374151;
+}
+
+.answer-content p {
+  margin-bottom: 1.5rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.answer-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Estilos para listas si existen en el contenido */
+.answer-content ul, .answer-content ol {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.answer-content li {
+  margin-bottom: 0.5rem;
+}
+
+/* Estilos para enlaces dentro del contenido */
+.answer-content a.question-link {
+  color: #1e40af;
+  text-decoration: none;
+  border-bottom: 1px dotted #1e40af;
+  transition: all 0.2s ease-in-out;
+  padding-bottom: 1px;
+}
+
+.answer-content a.question-link:hover {
+  color: #1d4ed8;
+  border-bottom: 1px solid #1d4ed8;
+}
+
+/* Estilos para el contenedor de preguntas */
+.question-container {
+  background-color: white;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.question-container:last-child {
+  margin-bottom: 0;
+}
+
+/* Estilos para el botón de la pregunta */
+.question-container button {
+  width: 100%;
+  text-align: left;
+  padding: 1.25rem;
+  background-color: white;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.question-container button:hover {
+  background-color: #f8fafc;
+}
+
+/* Estilos para el contenido de la respuesta */
+.question-container .answer-content {
+  padding: 1.5rem;
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Mantener los estilos existentes */
+.category-items {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  visibility: hidden;
+}
+
+.category-items.expanded {
+  max-height: 1000px;
+  opacity: 1;
+  visibility: visible;
+  margin-top: 0.5rem;
+}
+
+.category-item {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease-in-out;
+}
+
+.category-items.expanded .category-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes highlight {
+  0% { background-color: rgba(59, 130, 246, 0.2); }
+  100% { background-color: transparent; }
+}
+
+.question-container {
+  transition: background-color 0.3s ease-in-out;
+}
+
+.question-container.highlight {
+  animation: highlight 2s ease-in-out;
+}
